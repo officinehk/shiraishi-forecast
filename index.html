@@ -285,7 +285,7 @@
       <div class="legend" aria-hidden="true">
         <span><i class="sw line"></i><span id="legRate">Bookings at 3%</span></span>
         <span><i class="sw band"></i>Range at 2–4%</span>
-        <span><i class="sw best"></i>Best value: HK$20,000–25,000</span>
+        <span><i class="sw best"></i><span id="legBest">Best value: HK$20,000–38,000</span></span>
       </div>
       <svg id="chart" role="img" aria-label="Chart of bookings by monthly budget"></svg>
       <div class="tip" id="tip" aria-hidden="true"></div>
@@ -404,7 +404,8 @@ const BUDGET_RANGE = { min: 20000, max: 38000 };
 const BUDGET_RANGE_WIDE = { min: 5000, max: 50000 };
 const BUDGET_STEP = 1000;
 const DEFAULT_BUDGET = 20000;
-const BEST_VALUE = { from: 20000, to: 25000 };
+const BEST_VALUE = { from: 20000, to: 38000 };        // yellow "BEST VALUE" band on the chart
+const RECOMMENDED_START = { from: 20000, to: 25000 }; // starting budget named in the takeaways
 const MARGINAL_STEP = 2000;          // budget step for "next booking costs"
 const EXPENSIVE_MULTIPLE = 3;        // warn when next booking > 3× average cost per booking
 
@@ -530,6 +531,7 @@ function render() {
   document.querySelectorAll("#presets .pill").forEach(btn => {
     btn.setAttribute("aria-pressed", Math.abs(+btn.dataset.rate - state.rate) < 1e-9 ? "true" : "false");
   });
+  $("legBest").textContent = "Best value: " + hk(BEST_VALUE.from) + "–" + BEST_VALUE.to.toLocaleString("en-US");
   $("rateNote").innerHTML = state.rate < 0.01
     ? "Shiraishi’s website today turns about 0.2–0.3% of visits into leads. Our base 3% assumes the proposal’s fixes: ads linking to the site’s own booking form, clean tracking and better landing pages."
     : "Officine’s estimate. Today’s site turns about 0.2–0.3% of visits into leads; 3% assumes the fixes in the proposal. Try “Today’s site” to see why they matter.";
@@ -562,7 +564,7 @@ function render() {
 function renderTakeaways(f, r) {
   const items = [];
   const top = forecast(r.max, state.rate);
-  const base = BEST_VALUE.from;
+  const base = RECOMMENDED_START.from;
 
   if (state.budget < r.max) {
     items.push("At " + hk(state.budget) + " you reach <strong>" + Math.round(f.bookings / top.bookings * 100) + "%</strong> of the bookings available at " + hk(r.max) + ".");
@@ -579,13 +581,13 @@ function renderTakeaways(f, r) {
     items.push("Going from " + hk(from) + " to " + hk(r.max) + " adds about <strong>" + int(add) + (Math.round(add) === 1 ? " booking" : " bookings") + "</strong> a month for " + hk(r.max - from) + " more.");
   }
 
-  const rec = "We recommend starting at " + hk(BEST_VALUE.from) + "–" + BEST_VALUE.to.toLocaleString("en-US") + " and adding budget once new keywords prove they bring buyers.";
+  const rec = "We recommend starting at " + hk(RECOMMENDED_START.from) + "–" + RECOMMENDED_START.to.toLocaleString("en-US") + " and adding budget once new keywords prove they bring buyers.";
   if (state.rate < 0.01) {
     items.push("At today’s booking rate each booking costs about <strong>" + hk10(f.costPerBooking) + "</strong>. Fix the booking form and tracking first, so the ad money turns into appointments.");
-  } else if (state.budget > BEST_VALUE.to) {
-    items.push("Above " + hk(BEST_VALUE.to) + " each extra booking costs much more than the average. " + rec);
-  } else if (state.budget < BEST_VALUE.from) {
-    items.push("Below " + hk(BEST_VALUE.from) + " you miss bookings that are still fairly cheap to get. " + rec);
+  } else if (state.budget > RECOMMENDED_START.to) {
+    items.push("Above " + hk(RECOMMENDED_START.to) + " each extra booking costs much more than the average. " + rec);
+  } else if (state.budget < RECOMMENDED_START.from) {
+    items.push("Below " + hk(RECOMMENDED_START.from) + " you miss bookings that are still fairly cheap to get. " + rec);
   } else {
     items.push(rec);
   }
