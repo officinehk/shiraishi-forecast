@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Ads Booking Forecast · Ginza Diamond Shiraishi</title>
+<meta name="description" content="Move the monthly ad budget and booking rate to see the clicks, bookings and cost per booking Google Ads could bring Ginza Diamond Shiraishi Hong Kong.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+  :root {
+    --bg: #FFFFF5;
+    --ink: #0A0A0A;
+    --grey: #4A4A4A;
+    --purple: #7C3AED;
+    --purple-soft: rgba(124, 58, 237, 0.14);
+    --teal: #14B8A6;
+    --teal-text: #0B7A70;   /* darker than #0F8C80 so small text clears 4.5:1 on cream */
+    --yellow: #FACC15;
+    --orange: #F97316;
+    --orange-text: #C2410C; /* orange for text: 4.5:1+ on cream and lavender */
+    --lavender: #F3EEFE;
+    --black: #111111;
+    --rule: #D6D3C4;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Geist", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 56px; }
+  h1, h2 {
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin: 0;
+  }
+  h1 { font-size: clamp(32px, 6vw, 60px); }
+  h2 { font-size: clamp(22px, 3.4vw, 34px); }
+  .hl { color: var(--purple); }
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal-text);
+    margin: 0 0 10px;
+  }
+  .lede { color: var(--grey); font-size: 18px; margin: 14px 0 0; max-width: 46em; }
+  .note {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: var(--grey);
+    max-width: 60em;
+  }
+  .note strong { color: var(--ink); }
+  header { margin-bottom: 32px; }
+  section { margin-top: 40px; }
+
+  .card {
+    background: var(--lavender);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 2px solid transparent;
+  }
+  .card.black { background: var(--black); color: #fff; }
+  .card.black .label { color: var(--teal); }
+
+  /* Controls */
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .control-head label { font-weight: 700; font-size: 16px; }
+  .big-value { font-size: clamp(32px, 4.6vw, 44px); font-weight: 900; color: var(--purple); line-height: 1.1; margin: 4px 0 12px; font-variant-numeric: tabular-nums; }
+  .big-value small { font-size: 16px; font-weight: 600; color: var(--grey); }
+  .range-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--grey); margin-top: 4px; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 32px; background: transparent; margin: 0; cursor: pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--rule); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--rule); }
+  input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--purple); }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--purple);
+    border: 4px solid #fff; margin-top: -10px; box-shadow: 0 0 0 1px var(--purple);
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 18px; height: 18px; border-radius: 50%; background: var(--purple);
+    border: 4px solid #fff; box-shadow: 0 0 0 1px var(--purple);
+  }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  input[type=range]:focus-visible { outline-offset: 2px; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .pill {
+    font: inherit; font-size: 14px; font-weight: 600;
+    border: 2px solid var(--ink); background: transparent; color: var(--ink);
+    border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 36px;
+  }
+  .pill:hover { background: #fff; }
+  .pill[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grey); margin-top: 12px; cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: var(--purple); margin: 0; }
+
+  /* Results */
+  .results-head { margin-bottom: 18px; }
+  .results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .result .k { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-text); margin: 0 0 8px; min-height: 2.6em; }
+  .result .v { font-size: clamp(24px, 2.7vw, 36px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .result .v.purple { color: var(--purple); font-size: clamp(40px, 6vw, 64px); }
+  .result .unit { display: block; font-size: 14px; font-weight: 600; color: var(--grey); margin-top: 4px; }
+  .result .sub { font-size: 14px; color: var(--grey); margin: 10px 0 0; }
+  .result.warn { border-color: var(--orange); background: #FFF7ED; }
+  .result.warn .v { color: var(--orange-text); }
+  .warn-text { display: none; font-size: 14px; font-weight: 700; color: var(--orange-text); margin: 10px 0 0; }
+  .result.warn .warn-text { display: block; }
+
+  /* Chart */
+  .chart-card { background: var(--bg); border: 1.5px solid var(--rule); border-radius: var(--radius); padding: 20px 16px 12px; margin-top: 18px; position: relative; }
+  #chart { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  #chart text { font-family: inherit; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--grey); margin: 4px 8px 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { display: inline-block; width: 22px; height: 12px; border-radius: 3px; }
+  .sw.line { height: 4px; background: var(--purple); }
+  .sw.band { background: var(--purple-soft); }
+  .sw.best { background: rgba(250, 204, 21, 0.45); }
+  .tip {
+    position: absolute; pointer-events: none; background: var(--black); color: #fff;
+    border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.45; min-width: 170px;
+    opacity: 0; transition: opacity .1s; z-index: 2;
+  }
+  .tip.show { opacity: 1; }
+  .tip b { color: var(--teal); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 2px; }
+
+  /* Takeaways */
+  .takeaways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .takeaways li { font-size: 17px; line-height: 1.45; border-top: 2px solid var(--teal); padding-top: 14px; }
+  .takeaways strong { color: var(--yellow); font-weight: 800; }
+
+  /* Panels */
+  details { border-top: 1.5px solid var(--rule); padding: 4px 0; }
+  details:last-of-type { border-bottom: 1.5px solid var(--rule); }
+  summary {
+    cursor: pointer; list-style: none; padding: 16px 0; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.04em; font-size: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 26px; font-weight: 400; color: var(--purple); line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  .panel-body { padding: 0 0 24px; }
+  .panel-body p { color: var(--grey); margin: 0 0 16px; max-width: 48em; }
+  .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+  .field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+  .field .input { display: flex; align-items: center; border: 2px solid var(--ink); border-radius: 10px; background: #fff; overflow: hidden; }
+  .field .input span { padding: 0 12px; color: var(--grey); font-weight: 600; }
+  .field input { font: inherit; font-size: 18px; border: 0; padding: 10px 12px; width: 100%; min-width: 0; background: transparent; color: var(--ink); }
+  .field input:focus-visible { outline: none; }
+  .field .input:focus-within { outline: 3px solid var(--purple); outline-offset: 2px; }
+  .value-out { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .value-out .v { font-size: 32px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-text); font-weight: 700; }
+  td.n, th.n { text-align: right; }
+  .table-note { font-size: 13px; color: var(--grey); margin-top: 10px; }
+
+  footer { margin-top: 48px; font-size: 14px; color: var(--grey); display: grid; gap: 10px; }
+  footer p { margin: 0; max-width: 60em; }
+  footer a { color: var(--purple); font-weight: 600; }
+
+  /* Self-check panel (?test) */
+  #selftest { display: none; margin-top: 40px; }
+  #selftest.show { display: block; }
+  #selftest .pass { color: #15803D; font-weight: 700; }
+  #selftest .fail { color: #B91C1C; font-weight: 700; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 900px) {
+    .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .takeaways { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (max-width: 700px) {
+    .wrap { padding: 28px 16px 40px; }
+    .controls { grid-template-columns: 1fr; gap: 28px; }
+    .card { padding: 18px; }
+    .results { gap: 10px; }
+    .result .k { font-size: 11px; letter-spacing: .08em; }
+    .result .v { font-size: 26px; }
+    .result .v.purple { font-size: 44px; }
+    .value-grid, .value-out { grid-template-columns: 1fr; }
+    .chart-card { padding: 14px 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="label">Officine × Ginza Diamond Shiraishi</p>
+    <h1>Google Ads <span class="hl">booking forecast</span></h1>
+    <p class="lede">Move the budget to see what Google Ads could bring each month.</p>
+    <p class="note"><strong>This is an estimate.</strong> Clicks and costs come from Google’s own forecast. The booking rate is Officine’s estimate, and we confirm it with real data in month one.</p>
+  </header>
+
+  <!-- Controls -->
+  <section class="card controls" aria-label="Inputs">
+    <div>
+      <div class="control-head">
+        <label for="budget">Monthly ad budget</label>
+      </div>
+      <div class="big-value" id="budgetOut" aria-hidden="true">HK$20,000</div>
+      <input type="range" id="budget" min="20000" max="38000" step="1000" value="20000"
+             aria-describedby="budgetHelp">
+      <div class="range-ends" aria-hidden="true"><span id="budgetMinLbl">HK$20,000</span><span id="budgetMaxLbl">HK$38,000</span></div>
+      <p class="sr-only" id="budgetHelp">Paid by Shiraishi directly to Google, per month.</p>
+      <label class="toggle"><input type="checkbox" id="wide"> Show wider range (HK$5,000–50,000)</label>
+    </div>
+    <div>
+      <div class="control-head">
+        <label for="rate">Booking rate <span style="font-weight:400;color:var(--grey)">(share of clicks that book an appointment)</span></label>
+      </div>
+      <div class="big-value" id="rateOut" aria-hidden="true">3%</div>
+      <input type="range" id="rate" min="3" max="50" step="1" value="30">
+      <div class="range-ends" aria-hidden="true"><span>0.3%</span><span>5%</span></div>
+      <div class="pills" role="group" aria-label="Booking rate presets" id="presets"></div>
+      <p class="note" id="rateNote" style="font-size:13px;margin-top:12px"></p>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section aria-live="polite" aria-atomic="false">
+    <div class="results-head">
+      <p class="label">Booking forecast · per month</p>
+      <h2 id="headline">HK$20,000 a month could bring <span class="hl">about 41 bookings</span></h2>
+    </div>
+    <div class="results">
+      <div class="card result">
+        <p class="k">Booked appointments a month</p>
+        <div class="v purple" id="rBookings">41</div>
+        <span class="unit">bookings</span>
+        <p class="sub" id="rRange">range 28–55 at 2–4%</p>
+      </div>
+      <div class="card result">
+        <p class="k">Clicks a month</p>
+        <div class="v" id="rClicks">1,383</div>
+        <span class="unit">clicks</span>
+        <p class="sub" id="rCpc">about HK$14 a click</p>
+      </div>
+      <div class="card result">
+        <p class="k">Cost per booking (ads only)</p>
+        <div class="v" id="rCpb">HK$480</div>
+        <span class="unit">per booking</span>
+        <p class="sub" id="rAllIn">HK$600 with Officine’s fee</p>
+      </div>
+      <div class="card result" id="nextCard">
+        <p class="k">Next booking costs</p>
+        <div class="v" id="rNext">HK$1,570</div>
+        <span class="unit" id="rNextUnit">for one more booking</span>
+        <p class="sub" id="rNextSub">if you add HK$2,000 to the budget</p>
+        <p class="warn-text">Extra bookings are getting expensive</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chart -->
+  <section>
+    <p class="label">Forecast curve</p>
+    <h2>Bookings by <span class="hl">monthly budget</span></h2>
+    <div class="chart-card" id="chartCard">
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw line"></i><span id="legRate">Bookings at 3%</span></span>
+        <span><i class="sw band"></i>Range at 2–4%</span>
+        <span><i class="sw best"></i>Best value: HK$20,000–25,000</span>
+      </div>
+      <svg id="chart" role="img" aria-label="Chart of bookings by monthly budget"></svg>
+      <div class="tip" id="tip" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Takeaways -->
+  <section class="card black">
+    <p class="label">What this means</p>
+    <ul class="takeaways" id="takeaways"></ul>
+  </section>
+
+  <!-- Panels -->
+  <section>
+    <details id="valuePanel">
+      <summary>Value of a booking (optional)</summary>
+      <div class="panel-body">
+        <p>If you know roughly how many bookings turn into a sale and what a typical purchase is worth, fill in both boxes to see what the ads could return. Nothing you type leaves this page.</p>
+        <div class="value-grid">
+          <div class="field">
+            <label for="buyShare">Share of bookings that buy</label>
+            <div class="input"><input type="number" id="buyShare" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g. your own figure"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="avgSpend">Average spend per purchase</label>
+            <div class="input"><span>HK$</span><input type="number" id="avgSpend" inputmode="numeric" min="0" step="any" placeholder="e.g. your own figure"></div>
+          </div>
+        </div>
+        <div class="value-out result">
+          <div class="card">
+            <p class="k">Expected sales a month</p>
+            <div class="v" id="vSales">—</div>
+            <p class="sub" id="vSalesSub">Fill in both boxes</p>
+          </div>
+          <div class="card">
+            <p class="k">Return per HK$1 of ad spend</p>
+            <div class="v" id="vRoas">—</div>
+            <p class="sub" id="vRoasSub">Fill in both boxes</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Keywords in this forecast</summary>
+      <div class="panel-body">
+        <p>Google’s click and cost forecast covers these 14 core bridal keywords. Bids are what Google says it takes to appear at the top of the page.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Keyword</th><th class="n">Avg. monthly searches</th><th class="n">Top-of-page bid, low</th><th class="n">Top-of-page bid, high</th></tr></thead>
+            <tbody id="kwBody"></tbody>
+          </table>
+        </div>
+        <p class="table-note">Source: Google Keyword Planner, Hong Kong, November 2025 – October 2026 averages.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="selftest" aria-label="Self-check">
+    <p class="label">Self-check against the proposal deck</p>
+    <div class="table-wrap"><table><thead><tr><th>Check</th><th class="n">Expected</th><th class="n">Page</th><th>Result</th></tr></thead><tbody id="testBody"></tbody></table></div>
+  </section>
+
+  <footer>
+    <p><strong>Sources.</strong> Clicks and costs: Google Keyword Planner, Hong Kong, January 2027 forecast, 14 core bridal keywords. Booking rate: Officine’s estimate, confirmed in month one.</p>
+    <p><strong>Fees.</strong> The ad budget is paid by Shiraishi directly to Google. Officine’s management fee is HK$5,000 a month for ad budgets up to HK$50,000, and 10% of spend above HK$50,000. Set-up is waived with a six-month agreement, or HK$8,000 one-off on a three-month term (not included in the monthly figures above).</p>
+    <p>Questions: <a href="mailto:gabriele@officine.hk">gabriele@officine.hk</a></p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+/* ===================================================================
+   DATA — update these when real account data is available (see README)
+   =================================================================== */
+
+// Google click-and-cost curve: [monthly cost in HK$, monthly clicks].
+// Source: Google Ads Keyword Planner, run 3 December 2026. Location Hong Kong,
+// all languages, Google Search, forecast 1–31 January 2027, manual CPC,
+// 14 core bridal keywords. One row per max-CPC setting.
+// 3,390 and 6,160 are Google's rounded HK$3.4K and HK$6.2K; others are exact.
+const GOOGLE_CURVE = [
+  [1167, 408],    // max CPC HK$5.50
+  [3390, 675],    // max CPC HK$10
+  [6160, 878],    // max CPC HK$15
+  [8971, 1028],   // max CPC HK$20
+  [14743, 1243],  // max CPC HK$30
+  [20642, 1400],  // max CPC HK$40
+  [29922, 1573],  // max CPC HK$60
+  [40736, 1698],  // max CPC HK$100
+  [50754, 1758],  // max CPC HK$200
+];
+
+// Booking rate (share of clicks that become a booked appointment).
+// Source: Officine's estimate, December 2026. Assumes the proposal's fixes
+// (ads link to the site's own booking form, clean tracking, better landing
+// pages). To be replaced with the real rate after month one.
+const DEFAULT_BOOKING_RATE = 0.03;
+const RANGE_LOW_RATE = 0.02;   // "Cautious"
+const RANGE_HIGH_RATE = 0.04;  // "Strong"
+const RATE_PRESETS = [
+  { label: "Today’s site 0.3%", rate: 0.003 }, // ~0.2–0.3% of sessions become leads today (Officine's earlier pitch)
+  { label: "Cautious 2%", rate: 0.02 },
+  { label: "Base 3%", rate: 0.03 },
+  { label: "Strong 4%", rate: 0.04 },
+];
+
+// Officine fees (proposal, December 2026)
+const FEE_FLAT = 5000;          // HK$ a month for budgets up to FEE_THRESHOLD
+const FEE_THRESHOLD = 50000;
+const FEE_PERCENT_ABOVE = 0.10; // of total spend, for budgets above the threshold
+
+// Page settings
+const BUDGET_RANGE = { min: 20000, max: 38000 };
+const BUDGET_RANGE_WIDE = { min: 5000, max: 50000 };
+const BUDGET_STEP = 1000;
+const DEFAULT_BUDGET = 20000;
+const BEST_VALUE = { from: 20000, to: 25000 };
+const MARGINAL_STEP = 2000;          // budget step for "next booking costs"
+const EXPENSIVE_MULTIPLE = 3;        // warn when next booking > 3× average cost per booking
+
+const KEYWORDS = [
+  ["求婚戒指", 3600, 9.99, 28.36],
+  ["結婚戒指", 2900, 9.99, 35.70],
+  ["鑽石戒指", 2400, 8.78, 23.19],
+  ["對戒", 1300, 7.02, 22.01],
+  ["engagement ring", 1000, 9.99, 23.70],
+  ["wedding ring", 1000, 10.43, 24.90],
+  ["結婚對戒", 880, 9.99, 35.91],
+  ["婚戒", 720, 9.99, 30.74],
+  ["wedding band", 720, 10.53, 24.97],
+  ["鑽戒", 390, 10.04, 24.97],
+  ["訂婚戒指", 390, 9.99, 24.25],
+  ["銀座白石", 390, 5.80, 17.05],
+  ["engagement ring hong kong", 210, 12.98, 50.75],
+  ["ginza diamond shiraishi", 210, 6.61, 25.55],
+];
+
+/* ===================================================================
+   MATHS (full precision; round only for display)
+   =================================================================== */
+
+function clicks(budget) {
+  const c = GOOGLE_CURVE;
+  if (budget <= 0) return 0;
+  if (budget <= c[0][0]) return c[0][1] * budget / c[0][0];      // scale from (0,0)
+  for (let i = 1; i < c.length; i++) {
+    if (budget <= c[i][0]) {
+      const [x0, y0] = c[i - 1], [x1, y1] = c[i];
+      return y0 + (y1 - y0) * (budget - x0) / (x1 - x0);
+    }
+  }
+  return c[c.length - 1][1];                                       // core keywords maxed out
+}
+const bookings = (budget, rate) => clicks(budget) * rate;
+const fee = budget => budget <= FEE_THRESHOLD ? FEE_FLAT : budget * FEE_PERCENT_ABOVE;
+function marginal(b1, b2, rate) {
+  const d = bookings(b2, rate) - bookings(b1, rate);
+  return d > 1e-9 ? (b2 - b1) / d : Infinity;
+}
+function forecast(budget, rate) {
+  const cl = clicks(budget), bk = cl * rate, f = fee(budget);
+  return {
+    budget, rate, clicks: cl, bookings: bk,
+    costPerBooking: budget / bk,
+    fee: f, allInCost: budget + f,
+    allInCostPerBooking: (budget + f) / bk,
+    avgCpc: budget / cl,
+    marginal: marginal(budget, budget + MARGINAL_STEP, rate),
+    low: bookings(budget, RANGE_LOW_RATE),
+    high: bookings(budget, RANGE_HIGH_RATE),
+  };
+}
+
+/* ===================================================================
+   FORMATTING
+   =================================================================== */
+const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const int = n => nf.format(Math.round(n));
+const hk = n => "HK$" + nf.format(Math.round(n));               // exact budgets
+const hk10 = n => "HK$" + nf.format(Math.round(n / 10) * 10);    // derived money
+const pct = r => (Math.round(r * 1000) / 10).toString() + "%";   // 0.03 -> "3%", 0.025 -> "2.5%"
+const hkK = n => "HK$" + (n / 1000) + "K";
+
+/* ===================================================================
+   STATE, URL HASH
+   =================================================================== */
+const $ = id => document.getElementById(id);
+const els = {
+  budget: $("budget"), rate: $("rate"), wide: $("wide"),
+  budgetOut: $("budgetOut"), rateOut: $("rateOut"),
+};
+const state = { budget: DEFAULT_BUDGET, rate: DEFAULT_BOOKING_RATE, wide: false };
+
+function clampBudget(b, range) {
+  b = Math.round(b / BUDGET_STEP) * BUDGET_STEP;
+  return Math.min(range.max, Math.max(range.min, b));
+}
+const currentRange = () => state.wide ? BUDGET_RANGE_WIDE : BUDGET_RANGE;
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.replace(/^#/, ""));
+  const b = parseFloat(p.get("budget"));
+  const r = parseFloat(p.get("rate"));
+  state.wide = p.get("wide") === "1";
+  if (isFinite(b)) {
+    if (b < BUDGET_RANGE.min || b > BUDGET_RANGE.max) state.wide = true;
+    state.budget = clampBudget(b, currentRange());
+  }
+  if (isFinite(r)) state.rate = Math.min(5, Math.max(0.3, Math.round(r * 10) / 10)) / 100;
+}
+function writeHash() {
+  const parts = ["budget=" + state.budget, "rate=" + (Math.round(state.rate * 1000) / 10)];
+  if (state.wide) parts.push("wide=1");
+  const h = "#" + parts.join("&");
+  if (location.hash !== h) history.replaceState(null, "", h);
+}
+
+/* ===================================================================
+   RENDER
+   =================================================================== */
+function syncControls() {
+  const r = currentRange();
+  els.budget.min = r.min; els.budget.max = r.max;
+  els.budget.value = state.budget;
+  els.wide.checked = state.wide;
+  $("budgetMinLbl").textContent = hk(r.min);
+  $("budgetMaxLbl").textContent = hk(r.max);
+  els.rate.value = Math.round(state.rate * 1000);
+}
+
+function render() {
+  const f = forecast(state.budget, state.rate);
+  const r = currentRange();
+
+  els.budgetOut.innerHTML = hk(state.budget) + ' <small>a month</small>';
+  els.budget.setAttribute("aria-valuetext", hk(state.budget) + " a month");
+  els.rateOut.textContent = pct(state.rate);
+  els.rate.setAttribute("aria-valuetext", pct(state.rate) + " of clicks book an appointment");
+
+  document.querySelectorAll("#presets .pill").forEach(btn => {
+    btn.setAttribute("aria-pressed", Math.abs(+btn.dataset.rate - state.rate) < 1e-9 ? "true" : "false");
+  });
+  $("rateNote").innerHTML = state.rate < 0.01
+    ? "Shiraishi’s website today turns about 0.2–0.3% of visits into leads. Our base 3% assumes the proposal’s fixes: ads linking to the site’s own booking form, clean tracking and better landing pages."
+    : "Officine’s estimate. Today’s site turns about 0.2–0.3% of visits into leads; 3% assumes the fixes in the proposal. Try “Today’s site” to see why they matter.";
+
+  $("headline").innerHTML = hk(state.budget) + ' a month could bring <span class="hl">about ' + int(f.bookings) + (Math.round(f.bookings) === 1 ? " booking" : " bookings") + "</span>";
+  $("rBookings").textContent = int(f.bookings);
+  $("rRange").textContent = "range " + int(f.low) + "–" + int(f.high) + " at " + pct(RANGE_LOW_RATE).replace("%", "") + "–" + pct(RANGE_HIGH_RATE);
+  $("rClicks").textContent = int(f.clicks);
+  $("rCpc").textContent = "about " + hk(f.avgCpc) + " a click on average";
+  $("rCpb").textContent = hk10(f.costPerBooking);
+  $("rAllIn").textContent = hk10(f.allInCostPerBooking) + " with Officine’s fee";
+
+  const card = $("nextCard");
+  if (isFinite(f.marginal)) {
+    $("rNext").textContent = hk10(f.marginal);
+    $("rNextUnit").textContent = "for each extra booking";
+    $("rNextSub").textContent = "if you add " + hk(MARGINAL_STEP) + " to the budget (" + Math.round(f.marginal / f.costPerBooking * 10) / 10 + "× the average)";
+  } else {
+    $("rNext").textContent = "—";
+    $("rNextUnit").textContent = "no more bookings";
+    $("rNextSub").textContent = "The core keywords are maxed out at this budget.";
+  }
+  card.classList.toggle("warn", !isFinite(f.marginal) || f.marginal > EXPENSIVE_MULTIPLE * f.costPerBooking);
+
+  renderTakeaways(f, r);
+  drawChart();
+  writeHash();
+}
+
+function renderTakeaways(f, r) {
+  const items = [];
+  const top = forecast(r.max, state.rate);
+  const base = BEST_VALUE.from;
+
+  if (state.budget < r.max) {
+    items.push("At " + hk(state.budget) + " you reach <strong>" + Math.round(f.bookings / top.bookings * 100) + "%</strong> of the bookings available at " + hk(r.max) + ".");
+  } else {
+    items.push("At " + hk(r.max) + " you get about <strong>" + int(top.bookings) + " bookings</strong> a month, at " + hk10(top.costPerBooking) + " each on average.");
+  }
+
+  if (state.budget > base) {
+    const b0 = forecast(base, state.rate);
+    const add = f.bookings - b0.bookings;
+    items.push("Going from " + hk(base) + " to " + hk(state.budget) + " adds about <strong>" + int(add) + (Math.round(add) === 1 ? " booking" : " bookings") + "</strong> a month for " + hk(state.budget - base) + " more, about " + hk10((state.budget - base) / add) + " for each extra booking.");
+  } else {
+    const from = state.budget, add = top.bookings - f.bookings;
+    items.push("Going from " + hk(from) + " to " + hk(r.max) + " adds about <strong>" + int(add) + (Math.round(add) === 1 ? " booking" : " bookings") + "</strong> a month for " + hk(r.max - from) + " more.");
+  }
+
+  const rec = "We recommend starting at " + hk(BEST_VALUE.from) + "–" + BEST_VALUE.to.toLocaleString("en-US") + " and adding budget once new keywords prove they bring buyers.";
+  if (state.rate < 0.01) {
+    items.push("At today’s booking rate each booking costs about <strong>" + hk10(f.costPerBooking) + "</strong>. Fix the booking form and tracking first, so the ad money turns into appointments.");
+  } else if (state.budget > BEST_VALUE.to) {
+    items.push("Above " + hk(BEST_VALUE.to) + " each extra booking costs much more than the average. " + rec);
+  } else if (state.budget < BEST_VALUE.from) {
+    items.push("Below " + hk(BEST_VALUE.from) + " you miss bookings that are still fairly cheap to get. " + rec);
+  } else {
+    items.push(rec);
+  }
+  $("takeaways").innerHTML = items.map(t => "<li>" + t + "</li>").join("");
+}
+
+/* ===================================================================
+   CHART (inline SVG)
+   =================================================================== */
+const svgNS = "http://www.w3.org/2000/svg";
+const svg = $("chart"), tip = $("tip"), chartCard = $("chartCard");
+let geom = null;
+
+function el(name, attrs, parent, text) {
+  const e = document.createElementNS(svgNS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function niceCeil(v) {
+  const steps = [5, 10, 20, 25, 50, 100, 200, 250, 500];
+  for (const s of steps) if (v <= s * 6) return { max: Math.ceil(v / s) * s, step: s };
+  return { max: Math.ceil(v / 1000) * 1000, step: 1000 };
+}
+
+function drawChart() {
+  const W = Math.max(300, Math.round(svg.parentNode.clientWidth - (parseFloat(getComputedStyle(svg.parentNode).paddingLeft) * 2 || 0)));
+  const small = W < 560;
+  const H = small ? 280 : 360;
+  const m = { l: small ? 40 : 52, r: small ? 14 : 24, t: 30, b: small ? 46 : 52 };
+  const pw = W - m.l - m.r, ph = H - m.t - m.b;
+  const r = currentRange();
+  const maxRate = Math.max(RANGE_HIGH_RATE, state.rate);
+  const yInfo = niceCeil(bookings(r.max, maxRate) * 1.05);
+  const x = b => m.l + (b - r.min) / (r.max - r.min) * pw;
+  const y = v => m.t + ph - v / yInfo.max * ph;
+  geom = { x, y, m, pw, ph, r, W, H };
+
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  svg.textContent = "";
+
+  // Best value band
+  const bx0 = x(Math.max(r.min, BEST_VALUE.from)), bx1 = x(Math.min(r.max, BEST_VALUE.to));
+  if (bx1 > bx0) {
+    el("rect", { x: bx0, y: m.t, width: bx1 - bx0, height: ph, fill: "#FACC15", "fill-opacity": 0.28 }, svg);
+    const pillW = small ? 76 : 88, pillH = 20;
+    const px = Math.min(Math.max(bx0 + (bx1 - bx0) / 2 - pillW / 2, m.l), W - m.r - pillW);
+    el("rect", { x: px, y: m.t - pillH - 4, width: pillW, height: pillH, rx: 10, fill: "#FACC15" }, svg);
+    el("text", { x: px + pillW / 2, y: m.t - pillH / 2 - 4 + 4, "text-anchor": "middle", "font-size": small ? 10 : 11, "font-weight": 800, "letter-spacing": "0.08em", fill: "#0A0A0A" }, svg, "BEST VALUE");
+  }
+
+  // Y grid + labels
+  for (let v = 0; v <= yInfo.max + 1e-9; v += yInfo.step) {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "#D6D3C4", "stroke-width": v === 0 ? 1.5 : 1, "stroke-dasharray": v === 0 ? "" : "2 4" }, svg);
+    el("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", "font-size": 12, fill: "#4A4A4A" }, svg, int(v));
+  }
+  el("text", { transform: "translate(12," + (m.t + ph / 2) + ") rotate(-90)", "text-anchor": "middle", "font-size": 12, fill: "#4A4A4A" }, svg, "Bookings a month");
+
+  // X ticks
+  const span = r.max - r.min;
+  const labelW = small ? 64 : 76;
+  const cands = [1000, 2000, 3000, 5000, 6000, 9000, 15000, 18000, 45000].filter(s => span % s === 0);
+  let step = cands[cands.length - 1];
+  for (const s of cands) if ((span / s + 1) * labelW <= pw) { step = s; break; }
+  for (let b = r.min; b <= r.max; b += step) {
+    el("line", { x1: x(b), x2: x(b), y1: m.t + ph, y2: m.t + ph + 5, stroke: "#D6D3C4", "stroke-width": 1.5 }, svg);
+    el("text", { x: x(b), y: m.t + ph + 20, "text-anchor": b === r.min ? "start" : b + step > r.max ? "end" : "middle", "font-size": 12, fill: "#4A4A4A" }, svg, hk(b));
+  }
+  el("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle", "font-size": 12, fill: "#4A4A4A" }, svg, "Monthly ad budget");
+
+  // 2–4% band and line
+  const N = 120, pts = [];
+  for (let i = 0; i <= N; i++) pts.push(r.min + span * i / N);
+  // include curve knots for exact shape
+  GOOGLE_CURVE.forEach(([c]) => { if (c > r.min && c < r.max) pts.push(c); });
+  pts.sort((a, b) => a - b);
+  const up = pts.map(b => x(b).toFixed(1) + "," + y(bookings(b, RANGE_HIGH_RATE)).toFixed(1));
+  const lo = pts.slice().reverse().map(b => x(b).toFixed(1) + "," + y(bookings(b, RANGE_LOW_RATE)).toFixed(1));
+  el("polygon", { points: up.concat(lo).join(" "), fill: "rgba(124,58,237,0.14)" }, svg);
+  el("polyline", { points: pts.map(b => x(b).toFixed(1) + "," + y(bookings(b, state.rate)).toFixed(1)).join(" "), fill: "none", stroke: "#7C3AED", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+
+  // Current value marker
+  const cb = state.budget, cv = bookings(cb, state.rate);
+  el("line", { x1: x(cb), x2: x(cb), y1: y(cv), y2: m.t + ph, stroke: "#7C3AED", "stroke-width": 1.5, "stroke-dasharray": "3 3" }, svg);
+  el("circle", { cx: x(cb), cy: y(cv), r: 7, fill: "#7C3AED", stroke: "#FFFFF5", "stroke-width": 3 }, svg);
+  const lbl = int(cv) + " bookings";
+  const lblW = lbl.length * 7.5 + 16;
+  let lx = x(cb) - lblW / 2;
+  lx = Math.min(Math.max(lx, m.l), W - m.r - lblW);
+  let ly = y(cv) - 36;
+  if (ly < m.t + 2) ly = y(cv) + 14;
+  el("rect", { x: lx, y: ly, width: lblW, height: 24, rx: 12, fill: "#7C3AED" }, svg);
+  el("text", { x: lx + lblW / 2, y: ly + 16.5, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#fff" }, svg, lbl);
+
+  // Hover guide (hidden until pointer)
+  geom.guide = el("line", { y1: m.t, y2: m.t + ph, stroke: "#0A0A0A", "stroke-width": 1, opacity: 0 }, svg);
+  geom.hdot = el("circle", { r: 5, fill: "#fff", stroke: "#7C3AED", "stroke-width": 2.5, opacity: 0 }, svg);
+  // Hit area
+  el("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "transparent", id: "hit" }, svg);
+
+  // Accessible summary
+  const f = forecast(state.budget, state.rate), lo2 = forecast(r.min, state.rate), hi2 = forecast(r.max, state.rate);
+  svg.setAttribute("aria-label",
+    "Chart of bookings a month by monthly ad budget, at a " + pct(state.rate) + " booking rate. " +
+    "At " + hk(r.min) + ": about " + int(lo2.bookings) + " bookings. " +
+    "At " + hk(r.max) + ": about " + int(hi2.bookings) + " bookings. " +
+    "Your budget of " + hk(state.budget) + ": about " + int(f.bookings) + " bookings (" + int(f.low) + " to " + int(f.high) + " at 2 to 4%), " + hk10(f.costPerBooking) + " per booking. " +
+    "Best value is between " + hk(BEST_VALUE.from) + " and " + hk(BEST_VALUE.to) + ".");
+}
+
+function showTip(clientX) {
+  if (!geom) return;
+  const rect = svg.getBoundingClientRect();
+  const scale = geom.W / rect.width;
+  const sx = (clientX - rect.left) * scale;
+  const { r, m, pw } = geom;
+  let b = r.min + (sx - m.l) / pw * (r.max - r.min);
+  b = clampBudget(b, r);
+  const f = forecast(b, state.rate);
+  const gx = geom.x(b), gy = geom.y(f.bookings);
+  geom.guide.setAttribute("x1", gx); geom.guide.setAttribute("x2", gx); geom.guide.setAttribute("opacity", 0.35);
+  geom.hdot.setAttribute("cx", gx); geom.hdot.setAttribute("cy", gy); geom.hdot.setAttribute("opacity", 1);
+  tip.innerHTML = "<b>Budget " + hk(b) + "</b>" + int(f.clicks) + " clicks<br>" + int(f.bookings) + " bookings<br>" + hk10(f.costPerBooking) + " per booking";
+  tip.classList.add("show");
+  const cardRect = chartCard.getBoundingClientRect();
+  const px = rect.left - cardRect.left + gx / scale;
+  const py = rect.top - cardRect.top + gy / scale;
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = px + 14;
+  if (left + tw > cardRect.width - 4) left = px - tw - 14;
+  let top = py - th - 12;
+  if (top < 4) top = py + 14;
+  tip.style.left = Math.max(4, left) + "px";
+  tip.style.top = top + "px";
+}
+function hideTip() {
+  tip.classList.remove("show");
+  if (geom && geom.guide) { geom.guide.setAttribute("opacity", 0); geom.hdot.setAttribute("opacity", 0); }
+}
+svg.addEventListener("pointermove", e => showTip(e.clientX));
+svg.addEventListener("pointerdown", e => showTip(e.clientX));
+svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideTip(); });
+document.addEventListener("pointerdown", e => { if (!svg.contains(e.target)) hideTip(); });
+
+/* ===================================================================
+   WIRING
+   =================================================================== */
+RATE_PRESETS.forEach(p => {
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "pill"; btn.textContent = p.label; btn.dataset.rate = p.rate;
+  btn.addEventListener("click", () => { state.rate = p.rate; syncControls(); render(); });
+  $("presets").appendChild(btn);
+});
+
+els.budget.addEventListener("input", () => { state.budget = +els.budget.value; render(); });
+els.rate.addEventListener("input", () => { state.rate = +els.rate.value / 1000; render(); });
+els.wide.addEventListener("change", () => {
+  state.wide = els.wide.checked;
+  state.budget = clampBudget(state.budget, currentRange());
+  syncControls(); render();
+});
+window.addEventListener("hashchange", () => { readHash(); syncControls(); render(); updateValue(); });
+let rz;
+window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { hideTip(); drawChart(); }); });
+
+// Value of a booking (never pre-filled)
+function updateValue() {
+  const share = parseFloat($("buyShare").value), spend = parseFloat($("avgSpend").value);
+  const ok = isFinite(share) && isFinite(spend) && share >= 0 && spend >= 0;
+  if (!ok) {
+    $("vSales").textContent = "—"; $("vRoas").textContent = "—";
+    $("vSalesSub").textContent = "Fill in both boxes"; $("vRoasSub").textContent = "Fill in both boxes";
+    return;
+  }
+  const f = forecast(state.budget, state.rate);
+  const sales = f.bookings * share / 100 * spend;
+  $("vSales").textContent = hk10(sales);
+  $("vSalesSub").textContent = "from about " + (Math.round(f.bookings * share / 100 * 10) / 10) + " purchases a month";
+  $("vRoas").textContent = "HK$" + (sales / state.budget).toFixed(2);
+  $("vRoasSub").textContent = "HK$" + (sales / f.allInCost).toFixed(2) + " per HK$1 including Officine’s fee";
+}
+["buyShare", "avgSpend"].forEach(id => $(id).addEventListener("input", updateValue));
+els.budget.addEventListener("input", updateValue);
+els.rate.addEventListener("input", updateValue);
+$("presets").addEventListener("click", updateValue);
+
+// Keywords table
+$("kwBody").innerHTML = KEYWORDS.map(([k, vol, lo, hi]) =>
+  "<tr><td lang=\"" + (/[㐀-鿿]/.test(k) ? "zh-HK" : "en") + "\">" + k + "</td><td class=\"n\">" + vol.toLocaleString("en-US") + "</td><td class=\"n\">HK$" + lo.toFixed(2) + "</td><td class=\"n\">HK$" + hi.toFixed(2) + "</td></tr>"
+).join("");
+
+/* ===================================================================
+   SELF-CHECK — values from the proposal deck (3% booking rate).
+   Runs on every load (console). Open with ?test to see the table.
+   Tolerances: ±1 booking, ±HK$10 on cost per booking; the deck rounds
+   "extra booking cost" to the nearest HK$100, so that column is ±HK$50.
+   =================================================================== */
+function selfCheck() {
+  const rows = [
+    // budget, clicks, bookings, cpb, allIn, extraVsPrev, low(2%), high(4%)
+    [20000, 1383, 41, 480, 600, null, 28, 55],
+    [26000, 1500, 45, 580, 690, 1700, 30, 60],
+    [32000, 1597, 48, 670, 770, 2100, 32, 64],
+    [38000, 1666, 50, 760, 860, 2900, 33, 67],
+  ];
+  const out = [];
+  const check = (name, exp, got, tol) => {
+    const pass = Math.abs(got - exp) <= tol;
+    console.assert(pass, "Self-check failed: " + name + " expected " + exp + ", got " + got);
+    out.push({ name, exp, got, pass });
+  };
+  rows.forEach((row, i) => {
+    const [b, cl, bk, cpb, all, extra, lo, hi] = row;
+    const f = forecast(b, 0.03);
+    check(hk(b) + " clicks", cl, Math.round(f.clicks), 2);
+    check(hk(b) + " bookings", bk, Math.round(f.bookings), 1);
+    check(hk(b) + " cost per booking", cpb, Math.round(f.costPerBooking / 10) * 10, 10);
+    check(hk(b) + " all-in per booking", all, Math.round(f.allInCostPerBooking / 10) * 10, 10);
+    if (extra != null) check(hk(b) + " extra booking vs " + hk(rows[i - 1][0]), extra, Math.round(marginal(rows[i - 1][0], b, 0.03) / 10) * 10, 50);
+    check(hk(b) + " bookings at 2%", lo, Math.round(f.low), 1);
+    check(hk(b) + " bookings at 4%", hi, Math.round(f.high), 1);
+  });
+  check("Share at HK$20,000 vs HK$38,000 (%)", 83, Math.round(bookings(20000, .03) / bookings(38000, .03) * 100), 0);
+  check("Extra bookings HK$20,000 → HK$38,000", 9, Math.round(bookings(38000, .03) - bookings(20000, .03)), 0);
+  check("Clicks held above last point", 1758, clicks(60000), 0);
+  check("Clicks scale from zero below first point", 204, clicks(583.5), 0);
+  check("Fee at HK$50,000", 5000, fee(50000), 0);
+  check("Fee at HK$60,000", 6000, fee(60000), 0);
+  const failed = out.filter(o => !o.pass).length;
+  console.info("Forecast self-check: " + (out.length - failed) + "/" + out.length + " passed");
+  window.__selfCheck = { total: out.length, failed, results: out };
+  if (new URLSearchParams(location.search).has("test")) {
+    $("selftest").classList.add("show");
+    $("testBody").innerHTML = out.map(o => "<tr><td>" + o.name + "</td><td class=\"n\">" + nf.format(o.exp) + "</td><td class=\"n\">" + nf.format(o.got) + "</td><td class=\"" + (o.pass ? "pass\">Pass" : "fail\">Fail") + "</td></tr>").join("")
+      + "<tr><td colspan=\"4\"><strong>" + (out.length - failed) + " of " + out.length + " checks passed</strong></td></tr>";
+  }
+}
+
+/* Start */
+readHash();
+syncControls();
+render();
+updateValue();
+selfCheck();
+</script>
+</body>
+</html>
