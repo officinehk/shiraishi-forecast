@@ -3,7 +3,7 @@
 A one-page, interactive forecast that goes with Officine's Google Ads proposal for Ginza Diamond Shiraishi (Hong Kong). Move the monthly ad budget and the booking rate to see the clicks, bookings, cost per booking and cost of the next booking that Google Ads is expected to bring. The numbers match the proposal deck.
 
 - Everything is in `index.html` (HTML, CSS and vanilla JavaScript). There's no build step, framework or backend, and no cookies, tracking or analytics. The only outside request is for the Geist and Noto Sans TC fonts from Google Fonts.
-- To open a preset scenario, add it to the URL hash, e.g. `index.html#budget=26000&rate=3` (rate is in %). Budgets outside HK$20,000–38,000 turn on the wider HK$5,000–50,000 range on their own, or add `&wide=1`.
+- To open a preset scenario, add it to the URL hash, e.g. `index.html#budget=26000&rate=3` (rate is in %). The slider runs HK$20,000–50,000; budgets below HK$20,000 turn on the smaller-budgets range (from HK$5,000) on their own, or add `&wide=1`.
 - Add `?test` to the URL (e.g. `index.html?test#budget=20000`) to show the self-check table. This checks the page against the deck's expected values. The same checks run on every load and write to the browser console.
 
 ## Where the numbers come from

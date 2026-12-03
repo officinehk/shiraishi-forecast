@@ -224,11 +224,11 @@
         <label for="budget">Monthly ad budget</label>
       </div>
       <div class="big-value" id="budgetOut" aria-hidden="true">HK$20,000</div>
-      <input type="range" id="budget" min="20000" max="38000" step="1000" value="20000"
+      <input type="range" id="budget" min="20000" max="50000" step="1000" value="20000"
              aria-describedby="budgetHelp">
-      <div class="range-ends" aria-hidden="true"><span id="budgetMinLbl">HK$20,000</span><span id="budgetMaxLbl">HK$38,000</span></div>
+      <div class="range-ends" aria-hidden="true"><span id="budgetMinLbl">HK$20,000</span><span id="budgetMaxLbl">HK$50,000</span></div>
       <p class="sr-only" id="budgetHelp">Paid by Shiraishi directly to Google, per month.</p>
-      <label class="toggle"><input type="checkbox" id="wide"> Show wider range (HK$5,000–50,000)</label>
+      <label class="toggle"><input type="checkbox" id="wide"> Show smaller budgets (from HK$5,000)</label>
     </div>
     <div>
       <div class="control-head">
@@ -400,7 +400,7 @@ const FEE_THRESHOLD = 50000;
 const FEE_PERCENT_ABOVE = 0.10; // of total spend, for budgets above the threshold
 
 // Page settings
-const BUDGET_RANGE = { min: 20000, max: 38000 };
+const BUDGET_RANGE = { min: 20000, max: 50000 };
 const BUDGET_RANGE_WIDE = { min: 5000, max: 50000 };
 const BUDGET_STEP = 1000;
 const DEFAULT_BUDGET = 20000;
