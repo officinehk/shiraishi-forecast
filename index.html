@@ -404,8 +404,9 @@ const BUDGET_RANGE = { min: 20000, max: 38000 };
 const BUDGET_RANGE_WIDE = { min: 5000, max: 50000 };
 const BUDGET_STEP = 1000;
 const DEFAULT_BUDGET = 20000;
+const CHART_RANGE = { min: 20000, max: 50000 };       // chart x axis (wider range mode starts at HK$5,000)
 const BEST_VALUE = { from: 20000, to: 38000 };        // yellow "BEST VALUE" band on the chart
-const RECOMMENDED_START = { from: 20000, to: 25000 }; // starting budget named in the takeaways
+const RECOMMENDED_START = { from: 20000, to: 38000 }; // recommended range for initial conversion testing and ramp-up
 const MARGINAL_STEP = 2000;          // budget step for "next booking costs"
 const EXPENSIVE_MULTIPLE = 3;        // warn when next booking > 3× average cost per booking
 
@@ -581,7 +582,7 @@ function renderTakeaways(f, r) {
     items.push("Going from " + hk(from) + " to " + hk(r.max) + " adds about <strong>" + int(add) + (Math.round(add) === 1 ? " booking" : " bookings") + "</strong> a month for " + hk(r.max - from) + " more.");
   }
 
-  const rec = "We recommend starting at " + hk(RECOMMENDED_START.from) + "–" + RECOMMENDED_START.to.toLocaleString("en-US") + " and adding budget once new keywords prove they bring buyers.";
+  const rec = "We recommend starting at " + hk(RECOMMENDED_START.from) + "–" + RECOMMENDED_START.to.toLocaleString("en-US") + " while we test which keywords bring bookings, then ramping up once they prove they bring buyers.";
   if (state.rate < 0.01) {
     items.push("At today’s booking rate each booking costs about <strong>" + hk10(f.costPerBooking) + "</strong>. Fix the booking form and tracking first, so the ad money turns into appointments.");
   } else if (state.budget > RECOMMENDED_START.to) {
@@ -620,7 +621,7 @@ function drawChart() {
   const H = small ? 280 : 360;
   const m = { l: small ? 40 : 52, r: small ? 14 : 24, t: 30, b: small ? 46 : 52 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
-  const r = currentRange();
+  const r = { min: Math.min(CHART_RANGE.min, currentRange().min), max: Math.max(CHART_RANGE.max, currentRange().max) };
   const maxRate = Math.max(RANGE_HIGH_RATE, state.rate);
   const yInfo = niceCeil(bookings(r.max, maxRate) * 1.05);
   const x = b => m.l + (b - r.min) / (r.max - r.min) * pw;
@@ -651,8 +652,8 @@ function drawChart() {
 
   // X ticks
   const span = r.max - r.min;
-  const labelW = small ? 64 : 76;
-  const cands = [1000, 2000, 3000, 5000, 6000, 9000, 15000, 18000, 45000].filter(s => span % s === 0);
+  const labelW = small ? 84 : 76;
+  const cands = [2000, 5000, 10000, 15000, 45000].filter(s => span % s === 0);
   let step = cands[cands.length - 1];
   for (const s of cands) if ((span / s + 1) * labelW <= pw) { step = s; break; }
   for (let b = r.min; b <= r.max; b += step) {
