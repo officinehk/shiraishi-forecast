@@ -133,6 +133,8 @@
   .result.warn .v { color: var(--orange-text); }
   .warn-text { display: none; font-size: 14px; font-weight: 700; color: var(--orange-text); margin: 10px 0 0; }
   .result.warn .warn-text { display: block; }
+  .ok-text { font-size: 14px; font-weight: 700; color: var(--teal-text); margin: 10px 0 0; }
+  .result.warn .ok-text, .result.below-best .ok-text { display: none; }
 
   /* Chart */
   .chart-card { background: var(--bg); border: 1.5px solid var(--rule); border-radius: var(--radius); padding: 20px 16px 12px; margin-top: 18px; position: relative; }
@@ -281,6 +283,7 @@
         <span class="unit" id="rNextUnit">for one more booking</span>
         <p class="sub" id="rNextSub">if you add HK$2,000 to the budget</p>
         <p class="warn-text">Extra bookings are getting expensive</p>
+        <p class="ok-text">Within the best-value range</p>
       </div>
     </div>
   </section>
@@ -373,6 +376,12 @@
    DATA — update these when real account data is available (see README)
    =================================================================== */
 
+// Best-value budget range (HK$ a month): Officine's recommended range for initial
+// conversion testing and ramp-up. Drives the chart's yellow band, the takeaways
+// and the "Next booking costs" warning (which only shows above BEST_VALUE_MAX).
+const BEST_VALUE_MIN = 20000;
+const BEST_VALUE_MAX = 38000;
+
 // Google click-and-cost curve: [monthly cost in HK$, monthly clicks].
 // Source: Google Ads Keyword Planner, run 3 December 2026. Location Hong Kong,
 // all languages, Google Search, forecast 1–31 January 2027, manual CPC,
@@ -415,10 +424,7 @@ const BUDGET_RANGE_WIDE = { min: 5000, max: 50000 };
 const BUDGET_STEP = 1000;
 const DEFAULT_BUDGET = 20000;
 const CHART_RANGE = { min: 20000, max: 50000 };       // chart x axis (wider range mode starts at HK$5,000)
-const BEST_VALUE = { from: 20000, to: 38000 };        // yellow "BEST VALUE" band on the chart
-const RECOMMENDED_START = { from: 20000, to: 38000 }; // recommended range for initial conversion testing and ramp-up
 const MARGINAL_STEP = 2000;          // budget step for "next booking costs"
-const EXPENSIVE_MULTIPLE = 3;        // warn when next booking > 3× average cost per booking
 
 const KEYWORDS = [
   ["求婚戒指", 3600, 9.99, 28.36],
@@ -542,7 +548,8 @@ function render() {
   document.querySelectorAll("#presets .pill").forEach(btn => {
     btn.setAttribute("aria-pressed", Math.abs(+btn.dataset.rate - state.rate) < 1e-9 ? "true" : "false");
   });
-  $("legBest").textContent = "Best value: " + hk(BEST_VALUE.from) + "–" + BEST_VALUE.to.toLocaleString("en-US");
+  $("legRate").textContent = "Bookings at " + pct(state.rate);
+  $("legBest").textContent = "Best value: " + hk(BEST_VALUE_MIN) + "–" + BEST_VALUE_MAX.toLocaleString("en-US");
   $("rateNote").innerHTML = state.rate < 0.01
     ? "Shiraishi’s website today turns about 0.2–0.3% of visits into leads. Our base 3% assumes the proposal’s fixes: ads linking to the site’s own booking form, clean tracking and better landing pages."
     : "Officine’s estimate. Today’s site turns about 0.2–0.3% of visits into leads; 3% assumes the fixes in the proposal. Try “Today’s site” to see why they matter.";
@@ -565,7 +572,8 @@ function render() {
     $("rNextUnit").textContent = "no more bookings";
     $("rNextSub").textContent = "The core keywords are maxed out at this budget.";
   }
-  card.classList.toggle("warn", !isFinite(f.marginal) || f.marginal > EXPENSIVE_MULTIPLE * f.costPerBooking);
+  card.classList.toggle("warn", state.budget > BEST_VALUE_MAX);
+  card.classList.toggle("below-best", state.budget < BEST_VALUE_MIN); // smaller-budgets mode: no "within range" note
 
   renderTakeaways(f, r);
   drawChart();
@@ -575,7 +583,7 @@ function render() {
 function renderTakeaways(f, r) {
   const items = [];
   const top = forecast(r.max, state.rate);
-  const base = RECOMMENDED_START.from;
+  const base = BEST_VALUE_MIN;
 
   if (state.budget < r.max) {
     items.push("At " + hk(state.budget) + " you reach <strong>" + Math.round(f.bookings / top.bookings * 100) + "%</strong> of the bookings available at " + hk(r.max) + ".");
@@ -592,13 +600,13 @@ function renderTakeaways(f, r) {
     items.push("Going from " + hk(from) + " to " + hk(r.max) + " adds about <strong>" + int(add) + (Math.round(add) === 1 ? " booking" : " bookings") + "</strong> a month for " + hk(r.max - from) + " more.");
   }
 
-  const rec = "We recommend starting at " + hk(RECOMMENDED_START.from) + "–" + RECOMMENDED_START.to.toLocaleString("en-US") + " while we test which keywords bring bookings, then ramping up once they prove they bring buyers.";
+  const rec = "We recommend starting at " + hk(BEST_VALUE_MIN) + "–" + BEST_VALUE_MAX.toLocaleString("en-US") + " while we test which keywords bring bookings, then ramping up once they prove they bring buyers.";
   if (state.rate < 0.01) {
     items.push("At today’s booking rate each booking costs about <strong>" + hk10(f.costPerBooking) + "</strong>. Fix the booking form and tracking first, so the ad money turns into appointments.");
-  } else if (state.budget > RECOMMENDED_START.to) {
-    items.push("Above " + hk(RECOMMENDED_START.to) + " each extra booking costs much more than the average. " + rec);
-  } else if (state.budget < RECOMMENDED_START.from) {
-    items.push("Below " + hk(RECOMMENDED_START.from) + " you miss bookings that are still fairly cheap to get. " + rec);
+  } else if (state.budget > BEST_VALUE_MAX) {
+    items.push("Above " + hk(BEST_VALUE_MAX) + " each extra booking costs much more than the average. " + rec);
+  } else if (state.budget < BEST_VALUE_MIN) {
+    items.push("Below " + hk(BEST_VALUE_MIN) + " you miss bookings that are still fairly cheap to get. " + rec);
   } else {
     items.push(rec);
   }
@@ -644,7 +652,7 @@ function drawChart() {
   svg.textContent = "";
 
   // Best value band
-  const bx0 = x(Math.max(r.min, BEST_VALUE.from)), bx1 = x(Math.min(r.max, BEST_VALUE.to));
+  const bx0 = x(Math.max(r.min, BEST_VALUE_MIN)), bx1 = x(Math.min(r.max, BEST_VALUE_MAX));
   if (bx1 > bx0) {
     el("rect", { x: bx0, y: m.t, width: bx1 - bx0, height: ph, fill: "#FACC15", "fill-opacity": 0.28 }, svg);
     const pillW = small ? 76 : 88, pillH = 20;
@@ -709,7 +717,7 @@ function drawChart() {
     "At " + hk(r.min) + ": about " + int(lo2.bookings) + " bookings. " +
     "At " + hk(r.max) + ": about " + int(hi2.bookings) + " bookings. " +
     "Your budget of " + hk(state.budget) + ": about " + int(f.bookings) + " bookings (" + int(f.low) + " to " + int(f.high) + " at 2 to 4%), " + hk10(f.costPerBooking) + " per booking. " +
-    "Best value is between " + hk(BEST_VALUE.from) + " and " + hk(BEST_VALUE.to) + ".");
+    "Best value is between " + hk(BEST_VALUE_MIN) + " and " + hk(BEST_VALUE_MAX) + ".");
 }
 
 function showTip(clientX) {
@@ -826,6 +834,10 @@ function selfCheck() {
   });
   check("Share at HK$20,000 vs HK$38,000 (%)", 83, Math.round(bookings(20000, .03) / bookings(38000, .03) * 100), 0);
   check("Extra bookings HK$20,000 → HK$38,000", 9, Math.round(bookings(38000, .03) - bookings(20000, .03)), 0);
+  check("HK$30,000 bookings", 47, Math.round(bookings(30000, .03)), 1);
+  check("HK$30,000 cost per booking", 640, Math.round(30000 / bookings(30000, .03) / 10) * 10, 10);
+  check("HK$50,000 bookings", 53, Math.round(bookings(50000, .03)), 1);
+  check("HK$50,000 cost per booking", 950, Math.round(50000 / bookings(50000, .03) / 10) * 10, 10);
   check("Clicks held above last point", 1758, clicks(60000), 0);
   check("Clicks scale from zero below first point", 204, clicks(583.5), 0);
   check("Fee at HK$50,000", 5000, fee(50000), 0);

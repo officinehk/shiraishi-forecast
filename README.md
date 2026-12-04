@@ -18,7 +18,7 @@ A one-page, interactive forecast that goes with Officine's Google Ads proposal f
 
 The page doesn't show Keyword Planner's own "conversions" figure, because it came from a different account's settings.
 
-Calculations: `bookings = clicks × rate`, `cost per booking = budget ÷ bookings`, `all-in = (budget + fee) ÷ bookings`. "Next booking costs" is the extra budget divided by the extra bookings for a HK$2,000 step. The card turns orange when that is more than 3× the average cost per booking (`EXPENSIVE_MULTIPLE`).
+Calculations: `bookings = clicks × rate`, `cost per booking = budget ÷ bookings`, `all-in = (budget + fee) ÷ bookings`. "Next booking costs" is the extra budget divided by the extra bookings for a HK$2,000 step. The card turns orange with "Extra bookings are getting expensive" only above the best-value range (`BEST_VALUE_MAX`, HK$38,000); inside HK$20,000–38,000 (`BEST_VALUE_MIN`–`BEST_VALUE_MAX`) it shows "Within the best-value range". The same two constants draw the chart's yellow band.
 
 ## Updating the data
 
